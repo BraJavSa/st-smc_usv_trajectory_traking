@@ -175,7 +175,3 @@ ros2 bag play rosbags/T1
 ## Authors
 
 Brayan Saldarriaga-Mesa, Alexandre Santos Brandão, Bilal Wehbe, and Juan M. Toibero.
-
-## License
-
-TODO

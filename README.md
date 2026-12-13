@@ -165,11 +165,24 @@ estimate $-\boldsymbol w$ in each degree of freedom.
 
 ## Rosbags
 
-The rosbags of the pool experiments are in `rosbags/<experiment>/` (MCAP).
+The rosbags of the pool experiments (MCAP) are organized by experiment.
+
+```
+rosbags/
+├── model_identification/
+│   ├── identification/      open-loop maneuvers used to identify the model
+│   └── validation/          joystick run used to validate it
+├── trajectory_tracking/
+│   ├── T1/
+│   ├── T2/
+│   └── T3/
+└── leader_follower/
+    └── T4/
+```
 
 ```bash
-ros2 bag info rosbags/T1
-ros2 bag play rosbags/T1
+ros2 bag info rosbags/trajectory_tracking/T1
+ros2 bag play rosbags/trajectory_tracking/T1
 ```
 
 ## Authors

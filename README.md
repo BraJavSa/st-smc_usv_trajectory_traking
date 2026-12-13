@@ -10,12 +10,8 @@ The package runs the trajectory tracking and disturbance rejection experiments o
 same controller runs on a real boat by setting the topic names in one file. It also contains the leader reference
 used to follow the pose of another vehicle (leader–follower tracking).
 
-<p align="center">
-  <img src="media/pladypos.jpeg" height="260" alt="PlaDyPos USV"/>
-  &nbsp;
-  <img src="media/usv_frames.png" height="260" alt="Frames and thrusters"/>
-</p>
-<p align="center"><em>PlaDyPos, the omnidirectional USV of the experiments, and its frames and thrusters in an X configuration.</em></p>
+<p align="center"><img src="media/usv_frames.png" width="600" alt="Frames and thrusters"/></p>
+<p align="center"><em>Frames of the omnidirectional USV and its four thrusters in an X configuration.</em></p>
 
 ## Controller
 
@@ -39,13 +35,19 @@ $$
 
 The forces are distributed among the thrusters with the pseudo-inverse of the configuration matrix, shifted along
 its null space into the range of the thrusters, and the commands are obtained by inverting the thrust curve
-$f=k_\pm\,\mu|\mu|$. For leader–follower tracking, the sampled pose of the leader is filtered by
+$f=k_\pm\,\mu|\mu|$.
+
+### Leader reference
+
+For leader–follower tracking, the sampled pose of the leader $\boldsymbol\eta_a$ is filtered component by
+component by
 
 $$
 \dddot\eta_d+(2\zeta+1)\omega_n\ddot\eta_d+(2\zeta+1)\omega_n^2\dot\eta_d+\omega_n^3\eta_d=\omega_n^3\eta_a ,
 $$
 
-which gives a smooth reference and its first and second derivatives.
+which gives a smooth reference and its first and second derivatives. The filter starts at the pose of the USV with
+zero derivatives, so the reference starts at the vehicle and moves smoothly toward the leader.
 
 ## Package structure
 
@@ -127,11 +129,10 @@ The experiments were conducted in the saltwater basin of the Maritime Exploratio
 Innovation Center in Bremen, Germany. The pose of PlaDyPos is estimated from an AprilTag observed by an overhead
 camera and fused with the IMU by an extended Kalman filter.
 
-<p align="center">
-  <img src="media/scenario.png" height="330" alt="Experimental setup"/>
-  &nbsp;
-  <img src="media/camera_view.png" height="330" alt="Overhead camera"/>
-</p>
+<table align="center"><tr>
+  <td align="center" width="50%"><img src="media/scenario.png" width="100%" alt="Experimental setup"/></td>
+  <td align="center" width="50%"><img src="media/camera_view.png" width="100%" alt="Overhead camera"/></td>
+</tr></table>
 
 | | Trajectory | Heading |
 |---|---|---|
@@ -141,6 +142,7 @@ camera and fused with the IMU by an extended Kalman filter.
 | $T_{1d}$ | $T_1$ under a constant force of $13.4$ N | |
 | $T_{2d}$ | $T_2$ under a force $17\sin(2\pi t/40)$ N | |
 | $T_{3d}$ | $T_3$ under a force of $6.5$ N whose direction rotates at $6$ deg/s | |
+| $T_4$ | leader–follower, the USV follows the projected pose of a UUV | heading of the leader |
 
 ### Trajectory tracking (pool experiments with PlaDyPos)
 
@@ -157,18 +159,18 @@ estimate $-\boldsymbol w$ in each degree of freedom.
 <p align="center"><img src="media/gifs/T2d.gif" width="800" alt="T2d"/></p>
 <p align="center"><img src="media/gifs/T3d.gif" width="800" alt="T3d"/></p>
 
-### Errors
+### Leader–follower tracking (pool experiment)
 
-Root-mean-square and maximum errors once the initial offset has been removed.
+<p align="center"><img src="media/gifs/T4.gif" width="800" alt="T4"/></p>
 
-| | RMSE $\|(e_x,e_y)\|$ [m] | Max [m] | RMSE $\|e_\psi\|$ [rad] | Max [rad] |
-|---|---|---|---|---|
-| $T_1$ | 0.040 | 0.114 | 0.030 | 0.095 |
-| $T_2$ | 0.022 | 0.073 | 0.017 | 0.053 |
-| $T_3$ | 0.024 | 0.053 | 0.016 | 0.045 |
-| $T_{1d}$ | $7.8\times10^{-2}$ | $1.4\times10^{-1}$ | $2.1\times10^{-5}$ | $7.3\times10^{-5}$ |
-| $T_{2d}$ | $2.8\times10^{-2}$ | $1.8\times10^{-1}$ | $4.9\times10^{-5}$ | $5.7\times10^{-5}$ |
-| $T_{3d}$ | $1.2\times10^{-2}$ | $1.6\times10^{-1}$ | $3.9\times10^{-5}$ | $4.4\times10^{-4}$ |
+## Rosbags
+
+The rosbags of the pool experiments are in `rosbags/<experiment>/` (MCAP).
+
+```bash
+ros2 bag info rosbags/T1
+ros2 bag play rosbags/T1
+```
 
 ## Authors
 

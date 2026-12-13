@@ -1,0 +1,45 @@
+# Experiments of the paper. T1-T3: trajectory tracking. T1d-T3d: the same trajectories under an external force in
+# the world frame, on a plant whose damping is 20 % lower than the identified one (simulation only).
+# LF: leader-follower, the reference is the filtered pose of a leader (topics.leader).
+# Trajectory: x = cx + ax sin(nx w t + phase_x), y = cy + ay sin(ny w t + phase_y), w = 2 pi / period.
+# Set center to the centre of your workspace in the odometry frame.
+experiments:
+  T1:   # circle, heading oscillating twice per lap
+    duration: 45.0
+    initial_offset: [-0.4, 0.3, -0.35]     # start pose of the simulator relative to eta_d(0) [m, m, rad]
+    trajectory: &T1
+      {type: lissajous, period: 45.0, center: [0.0, 0.0], ax: 3.1246, ay: 3.1246, nx: 1, ny: 1,
+       phase_x: 1.5707963, phase_y: 0.0, heading: {type: sine, amplitude: 0.7853982, harmonic: 2}}
+  T2:   # figure eight, one heading turn per lap
+    duration: 85.0
+    initial_offset: [-0.4, 0.3, -0.35]
+    trajectory: &T2
+      {type: lissajous, period: 85.0, center: [0.0, 0.0], ax: 3.1227, ay: 3.1246, nx: 1, ny: 2,
+       heading: {type: rotation, turns_per_lap: 1}}
+  T3:   # Lissajous 2:3, heading oscillating once per lap
+    duration: 120.0
+    initial_offset: [-0.4, 0.3, -0.35]
+    trajectory: &T3
+      {type: lissajous, period: 120.0, center: [0.0, 0.0], ax: 3.1227, ay: 3.1246, nx: 2, ny: 3,
+       heading: {type: sine, amplitude: 1.0471976, harmonic: 1}}
+  T1d:
+    duration: 45.0
+    initial_offset: [-0.4, 0.3, -0.35]
+    damping_factor: 0.8
+    trajectory: *T1
+    disturbance: {type: constant, magnitude: 13.4, direction_deg: 30.0}
+  T2d:
+    duration: 85.0
+    initial_offset: [-0.4, 0.3, -0.35]
+    damping_factor: 0.8
+    trajectory: *T2
+    disturbance: {type: sine, amplitude: 17.0, period: 40.0, direction_deg: 120.0}
+  T3d:
+    duration: 120.0
+    initial_offset: [-0.4, 0.3, -0.35]
+    damping_factor: 0.8
+    trajectory: *T3
+    disturbance: {type: rotating, magnitude: 6.5, direction_deg: 240.0, rate_deg_s: 6.0}
+  LF:
+    duration: 120.0
+    reference_source: leader

@@ -1,0 +1,17 @@
+# Topic names. Edit this file to run the controller on your boat.
+/**:
+  ros__parameters:
+    frame_id: world                 # frame of the odometry pose and of the published references
+    child_frame_id: base_link       # body frame (twist of the odometry, applied forces)
+    topics:
+      odometry: /usv/odometry       # nav_msgs/Odometry: pose in frame_id, twist (u, v, r) in the body frame
+      thrusters: /usv/thrusters     # std_msgs/Float32MultiArray: mu in [-1, 1], order of model_parameters.yaml
+      autonomous: ''                # std_msgs/Bool, true while the controller runs ('' disables it)
+      leader: /leader/odometry      # nav_msgs/Odometry of the leader (experiment LF)
+      reference: /usv/st_smc/reference
+      path: /usv/st_smc/path
+      wrench: /usv/st_smc/wrench
+      state: /usv/st_smc/state
+      disturbance: /usv/sim/disturbance
+# PlaDyPos example:
+#   odometry: /usv5/odometry/filtered, thrusters: /usv5/pwm_out, autonomous: /usv5/autonomous_active

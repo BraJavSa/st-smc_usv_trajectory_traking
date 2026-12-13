@@ -1,0 +1,16 @@
+# Super-twisting SMC (one sliding surface per degree of freedom, order u, v, r)
+rate: 30.0                       # control rate [Hz]
+lambda: [1.65, 1.50, 1.00]       # Lambda, surface gains [1/s]
+k1: [0.30, 0.26, 0.45]           # first super-twisting gains
+k2: [0.11, 0.09, 0.15]           # second super-twisting gains (k2 > 3 L + 2 L^2 / k1^2)
+# Options; the defaults give the controller of the paper.
+boundary_layer: [0.0, 0.0, 0.0]  # phi_i > 0 replaces sgn(s_i) by tanh(s_i / phi_i); 0 = sign function
+anti_windup: false               # pause the integration of w while a thruster saturates
+nominal_term: full               # full: C(nu) nu + D(nu) nu;  passive: C(nu) nu_d + D(nu) nu_d
+thrust_filter_alpha: 0.0         # first-order filter of each thrust, f <- (1 - a) f + a f_cmd; 0 = off
+# Settings of the pool runs with PlaDyPos (on board, with measurement noise):
+#   boundary_layer: [0.036, 0.036, 0.09], anti_windup: true, nominal_term: passive, thrust_filter_alpha: 0.5
+
+leader_reference:                # third-order filter of the leader pose (reference_source: leader)
+  zeta: 1.0
+  wn: 2.0                        # [rad/s]; lag at constant leader speed (2 zeta + 1) / wn = 1.5 s

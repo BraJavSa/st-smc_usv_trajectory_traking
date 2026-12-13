@@ -1,0 +1,27 @@
+# Identified model of PlaDyPos (two-stage identification of the paper).
+#   M dnu + C(nu) nu + D(nu) nu = tau,  M = diag(m11, m22, m33)
+# Replace these values with the parameters of your vehicle.
+hydrodynamics:
+  m11: 25.6491    # m - X_du        [kg]
+  m22: 25.0       # m - Y_dv        [kg]
+  m33: 2.1122     # I_z - N_dr      [kg m^2]
+  Xu: 0.0         # linear surge damping       [N s/m]
+  Xuu: 54.2993    # quadratic surge damping    [N s^2/m^2]
+  Yv: 3.5824      # linear sway damping        [N s/m]
+  Yvv: 37.8001    # quadratic sway damping     [N s^2/m^2]
+  Nr: 1.7621      # linear yaw damping         [N m s/rad]
+  Nrr: 2.3577     # quadratic yaw damping      [N m s^2/rad^2]
+
+# thrust of each thruster: f = k_pos mu|mu| (mu >= 0), k_neg mu|mu| (mu < 0), mu in [-1, 1]
+thrust_model:
+  k_pos: 11.0596  # [N]
+  k_neg: 8.4389   # [N]
+
+# Thrusters in the order of the command array (topics.thrusters). Position (x, y) [m] in the body frame and angle
+# [deg] of the thrust direction, with the same convention as the twist of the odometry. PlaDyPos uses
+# x forward, y starboard (FRD) and four thrusters in an X configuration.
+thrusters:
+  - {name: RF, x: 0.325, y: 0.325, angle_deg: -45.0}
+  - {name: LF, x: 0.325, y: -0.325, angle_deg: 45.0}
+  - {name: RB, x: -0.325, y: 0.325, angle_deg: -135.0}
+  - {name: LB, x: -0.325, y: -0.325, angle_deg: 135.0}
